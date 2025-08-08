@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | 23bit70018</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #1e1e1e;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #dddddd;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #2a2a2a;
+      color: #f1f1f1;
+      margin-bottom: 20px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="number"]:focus {
+      border-color: #5dade2;
+      outline: none;
+      box-shadow: 0 0 8px rgba(93, 173, 226, 0.5);
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      background-color: #5dade2;
+      color: #121212;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #3498db;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .error {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: -15px;
+      margin-bottom: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Student Registration</h2>
+    <form id="registrationForm" novalidate>
+      <!-- Full Name -->
+      <label for="name">Full Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        pattern="[A-Za-z\s]{3,50}"
+        title="Only alphabets and spaces, 3 to 50 characters"
+        required
+      />
+      <div class="error" id="nameError">Please enter a valid name (only letters, 3–50 chars).</div>
+
+      <!-- Email -->
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+      />
+      <div class="error" id="emailError">Please enter a valid email address.</div>
+
+      <!-- Age -->
+      <label for="age">Age</label>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        min="18"
+        max="100"
+        required
+      />
+      <div class="error" id="ageError">Age must be between 18 and 100.</div>
+
+      <input type="submit" value="Register">
+    </form>
+    <div class="footer">Form ID: 23bit70018</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const ageInput = document.getElementById('age');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const ageError = document.getElementById('ageError');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let isValid = true;
+
+      // Validate Name
+      const namePattern = /^[A-Za-z\s]{3,50}$/;
+      if (!namePattern.test(nameInput.value.trim())) {
+        nameError.style.display = 'block';
+        isValid = false;
+      } else {
+        nameError.style.display = 'none';
+      }
+
+      // Validate Email
+      if (!emailInput.validity.valid) {
+        emailError.style.display = 'block';
+        isValid = false;
+      } else {
+        emailError.style.display = 'none';
+      }
+
+      // Validate Age
+      const ageValue = parseInt(ageInput.value);
+      if (isNaN(ageValue) || ageValue < 18 || ageValue > 100) {
+        ageError.style.display = 'block';
+        isValid = false;
+      } else {
+        ageError.style.display = 'none';
+      }
+
+      if (isValid) {
+        alert(`🎉 Registration Successful!\n\nName: ${nameInput.value}\nEmail: ${emailInput.value}\nAge: ${ageInput.value}`);
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
